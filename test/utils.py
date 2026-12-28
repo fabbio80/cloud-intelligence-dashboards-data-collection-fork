@@ -509,9 +509,9 @@ def trigger_kiro_collection(account_id):
     The Kiro collector is a scheduled Lambda (not part of the state-machine
     collection triggered by trigger_update) and it only reads yesterday/today, so
     we seed a synthetic report for today into the source bucket and invoke the
-    Lambda synchronously to populate the kiro_user_activity and
-    kiro_user_activity_metrics tables for the test. The report includes dynamic
-    tool, agent-mode, outcome and request-level columns, as written by Kiro.
+    Lambda synchronously to populate the kiro_user_activity table for the test.
+    The report includes dynamic tool, agent-mode, outcome and request-level
+    columns, as written by Kiro, so that metrics_json is filled.
     """
     source_bucket = KIRO_SOURCE_BUCKETS.split(',')[0].strip()
     now = time.gmtime()
